@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+from pypdf import PdfWriter
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen import canvas
@@ -43,6 +44,39 @@ LESSON_PACKAGES = [
         code_py=REPO_ROOT / "chapters/ch07/lesson7_2/lesson7_2_autocheck_debug.py",
         output_pdf=REPO_ROOT / "chapters/ch07/lesson7_2/Chapter7_Lesson7_2_Python_Package.pdf",
     ),
+    LessonPackage(
+        lesson_id="7.3",
+        subtitle="Modelling Data with an Exponential Function",
+        student_md=REPO_ROOT / "chapters/ch07/lesson7_3/Chapter7_Lesson7_3_Student_Worksheet.md",
+        teacher_md=REPO_ROOT / "chapters/ch07/lesson7_3/Chapter7_Lesson7_3_Teacher_Key.md",
+        code_py=REPO_ROOT / "chapters/ch07/lesson7_3/lesson7_3_autocheck_debug.py",
+        output_pdf=REPO_ROOT / "chapters/ch07/lesson7_3/Chapter7_Lesson7_3_Python_Package.pdf",
+    ),
+    LessonPackage(
+        lesson_id="7.4",
+        subtitle="Characteristics of Logarithmic Functions",
+        student_md=REPO_ROOT / "chapters/ch07/lesson7_4/Chapter7_Lesson7_4_Student_Worksheet.md",
+        teacher_md=REPO_ROOT / "chapters/ch07/lesson7_4/Chapter7_Lesson7_4_Teacher_Key.md",
+        code_py=REPO_ROOT / "chapters/ch07/lesson7_4/lesson7_4_autocheck_debug.py",
+        output_pdf=REPO_ROOT / "chapters/ch07/lesson7_4/Chapter7_Lesson7_4_Python_Package.pdf",
+    ),
+    LessonPackage(
+        lesson_id="7.5",
+        subtitle="Modelling Data with a Logarithmic Function",
+        student_md=REPO_ROOT / "chapters/ch07/lesson7_5/Chapter7_Lesson7_5_Student_Worksheet.md",
+        teacher_md=REPO_ROOT / "chapters/ch07/lesson7_5/Chapter7_Lesson7_5_Teacher_Key.md",
+        code_py=REPO_ROOT / "chapters/ch07/lesson7_5/lesson7_5_autocheck_debug.py",
+        output_pdf=REPO_ROOT / "chapters/ch07/lesson7_5/Chapter7_Lesson7_5_Python_Package.pdf",
+    ),
+]
+
+MASTER_PACKAGE = REPO_ROOT / "chapters/ch07/Chapter7_Master_Python_Companion_Package.pdf"
+MASTER_SOURCES = [
+    REPO_ROOT / "chapters/ch07/lesson7_1/Chapter7_Lesson7_1_Python_Package.pdf",
+    REPO_ROOT / "chapters/ch07/lesson7_2/Chapter7_Lesson7_2_Python_Package.pdf",
+    REPO_ROOT / "chapters/ch07/lesson7_3/Chapter7_Lesson7_3_Python_Package.pdf",
+    REPO_ROOT / "chapters/ch07/lesson7_4/Chapter7_Lesson7_4_Python_Package.pdf",
+    REPO_ROOT / "chapters/ch07/lesson7_5/Chapter7_Lesson7_5_Python_Package.pdf",
 ]
 
 
@@ -217,6 +251,16 @@ def main() -> None:
     for lesson in LESSON_PACKAGES:
         build_package(lesson)
         print(f"Built {lesson.output_pdf}")
+
+    writer = PdfWriter()
+    for source in MASTER_SOURCES:
+        if not source.exists():
+            raise FileNotFoundError(f"Missing source PDF for master package: {source}")
+        writer.append(str(source))
+
+    with MASTER_PACKAGE.open("wb") as out_file:
+        writer.write(out_file)
+    print(f"Built {MASTER_PACKAGE}")
 
 
 if __name__ == "__main__":

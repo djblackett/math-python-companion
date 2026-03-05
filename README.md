@@ -28,7 +28,7 @@ Goal: use Python as a computational modelling tool to reinforce textbook concept
 - Chapter 6:
   Lessons `6.1` to `6.4`, plus master package PDF.
 - Chapter 7:
-  Lessons `7.1` and `7.2`.
+  Lessons `7.1` to `7.5`, plus master package PDF.
 
 ## First-Time Setup
 1. Install Python 3.10+ and `uv`.
@@ -70,6 +70,8 @@ Build Chapter 7 packages:
 ```bash
 UV_CACHE_DIR=/tmp/uvcache uv run python scripts/build_chapter7_packages.py
 ```
+
+This also rebuilds `chapters/ch07/Chapter7_Master_Python_Companion_Package.pdf`.
 
 ## Design Principles Used
 - Clarity over cleverness.
